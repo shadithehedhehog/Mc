@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "dedsafio",
+  "version": "${version}",
+  "name": "Dedsafio",
+  "description": "Tótem de Dragón para Los Humildes.",
+  "authors": ["Pato0139"],
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.pato0139.dedsafio.DedsafioMod"],
+    "client": ["com.pato0139.dedsafio.client.DedsafioClient"]
+  },
+  "mixins": ["dedsafio.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
