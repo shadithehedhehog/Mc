@@ -1,5 +1,6 @@
 package com.pato0139.dedsafio.totem;
 
+import com.pato0139.dedsafio.ModSounds;
 import com.pato0139.dedsafio.network.DragonTotemPayload;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.particles.ParticleTypes;
@@ -7,7 +8,6 @@ import net.minecraft.core.particles.PowerParticleOption;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -37,14 +37,12 @@ public final class DragonTotemHandler {
         pushAway(level, serverPlayer);
 
         level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(),
-                SoundEvents.ENDER_DRAGON_FLAP, SoundSource.PLAYERS, 1.0f, 1.0f);
+                ModSounds.DRAGON_TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.0f);
         level.sendParticles(PowerParticleOption.create(ParticleTypes.DRAGON_BREATH, 1.0f),
                 serverPlayer.getX(), serverPlayer.getY() + 0.8, serverPlayer.getZ(),
                 30, 1.2, 0.4, 1.2, 0.02);
 
-        // Sonido y partículas del tótem vanilla (las ven y oyen los jugadores cercanos)
-        level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(),
-                SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.0f);
+        // Partículas del tótem vanilla
         level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING,
                 serverPlayer.getX(), serverPlayer.getY() + 1.0, serverPlayer.getZ(),
                 60, 0.4, 0.6, 0.4, 0.5);

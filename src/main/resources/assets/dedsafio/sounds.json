@@ -1,0 +1,8 @@
+{
+  "dragon_totem.use": {
+    "subtitle": "subtitles.dedsafio.dragon_totem",
+    "sounds": [
+      "dedsafio:dragon_totem_use"
+    ]
+  }
+}

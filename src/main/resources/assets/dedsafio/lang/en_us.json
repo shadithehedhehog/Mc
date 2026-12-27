@@ -1,1 +1,4 @@
-{ "item.dedsafio.dragon_totem": "Dragon Totem" }
+{
+  "item.dedsafio.dragon_totem": "Dragon Totem",
+  "subtitles.dedsafio.dragon_totem": "Dragon Totem roars"
+}

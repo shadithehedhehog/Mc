@@ -11,6 +11,7 @@ public class DedsafioMod implements ModInitializer {
     @Override
     public void onInitialize() {
         ModItems.init();
+        ModSounds.init();
         PayloadTypeRegistry.clientboundPlay().register(DragonTotemPayload.TYPE, DragonTotemPayload.CODEC);
     }
 }
