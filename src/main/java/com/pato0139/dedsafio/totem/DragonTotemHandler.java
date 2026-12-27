@@ -42,6 +42,13 @@ public final class DragonTotemHandler {
                 serverPlayer.getX(), serverPlayer.getY() + 0.8, serverPlayer.getZ(),
                 30, 1.2, 0.4, 1.2, 0.02);
 
+        // Sonido y partículas del tótem vanilla (las ven y oyen los jugadores cercanos)
+        level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(),
+                SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.0f);
+        level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING,
+                serverPlayer.getX(), serverPlayer.getY() + 1.0, serverPlayer.getZ(),
+                60, 0.4, 0.6, 0.4, 0.5);
+
         if (ServerPlayNetworking.canSend(serverPlayer, DragonTotemPayload.TYPE)) {
             ServerPlayNetworking.send(serverPlayer, DragonTotemPayload.INSTANCE);
         }
